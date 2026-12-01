@@ -34,6 +34,7 @@ import {
 
 import classes from "./arco-components.module.css";
 import { arcoExtraComponents } from "./arco-extra-components";
+import { arcoLightColors } from "./arco-palette";
 
 const selectClassNames = {
   dropdown: classes["select-dropdown"],
@@ -43,38 +44,52 @@ const selectClassNames = {
   input: classes["select-input"],
 };
 
-const selectDropdown = { radius: "sm", shadow: "md", offset: 4 };
+const selectDropdown = { radius: "sm", shadow: "sm", offset: 4 };
+
+function colorState(color: string | undefined, primary: string) {
+  const name = color || primary;
+  if (!Object.hasOwn(arcoLightColors, name)) return {};
+
+  return {
+    "--arco-filled-active": `var(--mantine-color-${name}-filled-active)`,
+    "--arco-hover-color": `var(--mantine-color-${name}-filled-hover)`,
+  };
+}
 
 export const arcoComponents = {
   ...arcoExtraComponents,
   Button: Button.extend({
     defaultProps: { size: "md" },
     classNames: { root: classes.button },
-    vars: (_theme, props) => ({
-      root:
-        props.variant === "default" && !props.color
+    vars: (theme, props) => ({
+      root: {
+        ...colorState(props.color, theme.primaryColor),
+        ...(props.variant === "default" && !props.color
           ? {
               "--button-bg": "var(--arco-fill-2)",
               "--button-hover": "var(--arco-fill-3)",
-              "--button-color": "var(--arco-text-secondary)",
+              "--button-color": "var(--arco-text-2)",
               "--button-bd": "1px solid transparent",
             }
-          : {},
+          : {}),
+      },
     }),
   }),
   ActionIcon: ActionIcon.extend({
     defaultProps: { size: "md" },
     classNames: { root: classes["action-icon"] },
-    vars: (_theme, props) => ({
-      root:
-        props.variant === "default" && !props.color
+    vars: (theme, props) => ({
+      root: {
+        ...colorState(props.color, theme.primaryColor),
+        ...(props.variant === "default" && !props.color
           ? {
               "--ai-bg": "var(--arco-fill-2)",
               "--ai-hover": "var(--arco-fill-3)",
-              "--ai-color": "var(--arco-text-secondary)",
+              "--ai-color": "var(--arco-text-2)",
               "--ai-bd": "1px solid transparent",
             }
-          : {},
+          : {}),
+      },
     }),
   }),
   Input: Input.extend({
@@ -150,9 +165,13 @@ export const arcoComponents = {
     defaultProps: { radius: "xs" },
   }),
   Menu: Menu.extend({
+    defaultProps: { shadow: "sm" },
     classNames: { dropdown: classes.dropdown, item: classes["menu-item"] },
   }),
-  Popover: Popover.extend({ classNames: { dropdown: classes.dropdown } }),
+  Popover: Popover.extend({
+    defaultProps: { shadow: "sm" },
+    classNames: { dropdown: classes.dropdown },
+  }),
   Tooltip: Tooltip.extend({ classNames: { tooltip: classes.tooltip } }),
   Overlay: Overlay.extend({ classNames: { root: classes.overlay } }),
   Modal: Modal.extend({

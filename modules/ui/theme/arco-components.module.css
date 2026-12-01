@@ -17,6 +17,28 @@
   background-color: var(--arco-fill-4);
 }
 
+.button[data-variant="filled"]:active:not(
+    :disabled,
+    [data-disabled],
+    [data-loading]
+  ) {
+  background-color: var(--arco-filled-active);
+}
+
+.button[data-variant="outline"]:hover:not(:disabled, [data-disabled]) {
+  color: var(--arco-hover-color);
+  border-color: var(--arco-hover-color);
+}
+
+.button[data-variant="outline"]:active:not(:disabled, [data-disabled]) {
+  color: var(--arco-filled-active);
+  border-color: var(--arco-filled-active);
+}
+
+.action-icon[data-variant="filled"]:active:not(:disabled, [data-disabled]) {
+  background-color: var(--arco-filled-active);
+}
+
 .action-icon {
   --ai-size-xs: calc(1.5rem * var(--mantine-scale));
   --ai-size-sm: calc(1.75rem * var(--mantine-scale));

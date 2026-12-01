@@ -31,9 +31,9 @@ describe("locale configuration", () => {
     expect(catalogKeys(vi).sort()).toEqual(catalogKeys(en).sort());
   });
 
-  it("formats Vietnamese component book strings", () => {
+  it("formats Vietnamese release desk strings", () => {
     const t = createTranslator({ locale: "vi", messages: vi });
-    expect(t("ComponentBook.title")).toBe("Thư viện giao diện");
-    expect(t("ComponentBook.search")).toBe("Tìm thành phần");
+    expect(t("Release.title")).toBe("Bàn phát hành");
+    expect(t("Release.search")).toBe("Tìm mục");
   });
 });

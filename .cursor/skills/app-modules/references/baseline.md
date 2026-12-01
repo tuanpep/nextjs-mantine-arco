@@ -8,7 +8,7 @@
 
 ## Present now
 
-`app/` (layout, page, providers, env) · `lib/i18n`, `lib/query` · `modules/ui/components/<group>/`, `modules/ui/component-book/`, `modules/ui/theme/` · `messages` (`App`, `ComponentBook`) · `test-utils/render.tsx` · root `__tests__/` for lib-only units · port **4202** · `cacheComponents` + `partialPrefetching`
+`app/` (layout, page, providers, env) · `lib/i18n`, `lib/query` · `modules/release/` · `modules/ui/components/<group>/`, `modules/ui/theme/` · `messages` (`App`, `Release`) · `test-utils/render.tsx` · root `__tests__/` for lib-only units · port **4202** · `cacheComponents` + `partialPrefetching`
 
 ## Absent until needed
 

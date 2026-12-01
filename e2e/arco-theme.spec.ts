@@ -6,15 +6,17 @@ test("applies Arco controls and switches schemes with the keyboard", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 667 });
-  await page.goto("/components/button");
+  await page.goto("/");
 
   const html = page.locator("html");
   const body = page.locator("body");
-  const { primary: primaryLabel, secondary: secondaryLabel } =
-    messages.ComponentBook.components;
-  const primary = page.getByRole("button", { name: primaryLabel, exact: true });
+  const release = messages.Release;
+  const primary = page.getByRole("button", {
+    name: release.publish,
+    exact: true,
+  });
   const secondary = page.getByRole("button", {
-    name: secondaryLabel,
+    name: release.saveDraft,
     exact: true,
   });
   const language = page.getByRole("combobox", { name: messages.App.language });
@@ -26,7 +28,7 @@ test("applies Arco controls and switches schemes with the keyboard", async ({
   await expect(primary).toHaveCSS("height", "32px");
   await expect(primary).toHaveCSS("border-radius", "2px");
   await primary.hover();
-  await expect(primary).toHaveCSS("background-color", "rgb(14, 66, 210)");
+  await expect(primary).toHaveCSS("background-color", "rgb(64, 128, 255)");
   await page.mouse.move(0, 0);
   await expect(secondary).toHaveCSS("background-color", "rgb(242, 243, 245)");
   await expect(language).toBeEnabled();
@@ -44,7 +46,7 @@ test("applies Arco controls and switches schemes with the keyboard", async ({
   await expect(html).toHaveAttribute("data-mantine-color-scheme", "dark");
   await expect(body).toHaveCSS("background-color", "rgb(23, 23, 26)");
   await expect(primary).toHaveCSS("background-color", "rgb(60, 126, 255)");
-  await expect(primary).toHaveCSS("color", "rgb(0, 0, 0)");
+  await expect(primary).toHaveCSS("color", "rgb(255, 255, 255)");
   await expect(
     page.getByRole("button", { name: messages.App.lightTheme }),
   ).toBeFocused();
@@ -56,18 +58,18 @@ test("applies Arco controls and switches schemes with the keyboard", async ({
 test("styles the open select, keyboard highlight, and multiple values", async ({
   page,
 }) => {
-  await page.goto("/components/select");
-  const { components, status } = messages.ComponentBook;
+  await page.goto("/");
+  const release = messages.Release;
   const select = page.getByRole("combobox", {
-    name: components.searchableSelect,
+    name: release.statusLabel,
     exact: true,
   });
   const listbox = page.getByRole("listbox", {
-    name: components.searchableSelect,
+    name: release.statusLabel,
     exact: true,
   });
   const option = listbox.getByRole("option", {
-    name: status.published,
+    name: release.status.published,
     exact: true,
   });
 
@@ -79,13 +81,13 @@ test("styles the open select, keyboard highlight, and multiple values", async ({
   await expect(option).toHaveCSS("min-height", "36px");
   await select.fill("no-matching-options");
   await expect(
-    page.getByText(components.nothingFound, { exact: true }),
+    page.getByText(release.nothingFound, { exact: true }),
   ).toBeVisible();
-  await select.fill(status.published);
+  await select.fill(release.status.published);
   await select.press("ArrowDown");
   await expect(option).toHaveCSS("background-color", "rgb(242, 243, 245)");
   await select.press("Enter");
-  await expect(select).toHaveValue(status.published);
+  await expect(select).toHaveValue(release.status.published);
   await select.click();
   await expect(option).toHaveAttribute("aria-selected", "true");
   await expect(option).toHaveCSS("font-weight", "500");
@@ -98,45 +100,35 @@ test("styles the open select, keyboard highlight, and multiple values", async ({
   await expect(dropdown).toHaveCSS("background-color", "rgb(55, 55, 57)");
   await select.press("Escape");
 
-  await page.goto("/components/multi-select");
-  await expect(
-    page.getByRole("combobox", { name: messages.App.language }),
-  ).toBeEnabled();
   const multi = page.getByRole("combobox", {
-    name: components.searchableMultiSelect,
+    name: release.audiences,
     exact: true,
   });
   await multi.click();
   await expect(multi).toHaveAttribute("aria-expanded", "true");
   await page
-    .getByRole("listbox", {
-      name: components.searchableMultiSelect,
-      exact: true,
-    })
-    .getByRole("option", { name: status.review, exact: true })
+    .getByRole("listbox", { name: release.audiences, exact: true })
+    .getByRole("option", { name: release.operators, exact: true })
     .click();
   await multi.press("Escape");
   const pill = page
     .locator(".mantine-Pill-root")
-    .filter({ hasText: status.review });
+    .filter({ hasText: release.operators });
   await expect(pill).toBeVisible();
   await expect(pill).toHaveCSS("border-radius", "2px");
   await expect(pill).toHaveCSS("height", "20px");
 });
 
 test("applies Arco active states to tabs and pagination", async ({ page }) => {
-  await page.goto("/components/tabs");
-  const { analytics } = messages.ComponentBook.components.tab;
-  const tab = page.getByRole("tab", { name: analytics });
+  await page.goto("/");
+  const tab = page.getByRole("tab", { name: messages.Release.metrics });
   await tab.click();
   await expect(tab).toHaveAttribute("aria-selected", "true");
   await expect(tab).toHaveCSS("color", "rgb(22, 93, 255)");
   await expect(tab).toHaveCSS("font-weight", "500");
 
-  await page.goto("/components/pagination");
   const secondPage = page
     .getByRole("main")
-    .getByRole("article", { name: "Pagination", exact: true })
     .getByRole("button", { name: "2", exact: true });
   await secondPage.click();
   await expect(secondPage).toHaveAttribute("aria-current", "page");

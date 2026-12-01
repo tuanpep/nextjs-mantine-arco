@@ -11,6 +11,7 @@ import {
   Text,
   TextInput,
 } from "@mantine/core";
+import { IconSearch } from "@tabler/icons-react";
 
 export interface DataTableColumn<T> {
   id: string;
@@ -91,6 +92,7 @@ export function DataTable<T>({
       <TextInput
         label={filterLabel}
         value={filter}
+        leftSection={<IconSearch size={16} aria-hidden />}
         onChange={(event) => {
           setFilter(event.currentTarget.value);
           setPage(1);

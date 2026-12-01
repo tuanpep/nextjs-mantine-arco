@@ -7,7 +7,7 @@ bun install
 bun run dev
 ```
 
-Open the [Component Book](http://localhost:4202) to browse the index or search the sidebar. Each component has its own page with a live preview, for example [`/components/data-table`](http://localhost:4202/components/data-table).
+Open the [release desk](http://localhost:4202). It is one Harbor 2.4 rollout: the queue, review, and rollout settings use the shared components together.
 
 ## Arco theme
 
@@ -23,15 +23,15 @@ References: [Arco global tokens](https://github.com/arco-design/arco-design/blob
 
 ### Components built on Mantine
 
-Import reusable UI from `modules/ui/components/<group>/`: `display`, `feedback`, `inputs`, `navigation`, or `overlays`. Keep component tests and styles next to their component. To add a Component Book page, register its name and category in `modules/ui/component-book/component-catalog.ts` and add the matching preview.
+Import reusable UI from `modules/ui/components/<group>/`: `display`, `feedback`, `inputs`, `navigation`, or `overlays`. Keep component tests and styles next to their component. The release desk in `modules/release/` is the working example.
 
-| Components                                                                        | What they provide                                                                                                      |
-| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `Mentions`, `Transfer`                                                            | Controlled `@` suggestions and a searchable two-list selector                                                          |
-| `Popconfirm`, `Trigger`, `ResizeBox`                                              | Confirmation and click popovers, plus horizontal pointer and keyboard resizing                                         |
-| `BackTop`, `Comment`, `PageHeader`, `Result`, `Statistic`, `Message`, `Watermark` | Scroll-to-top, content and status layouts, inline feedback, and a decorative watermark                                 |
-| `Upload`                                                                          | File selection, progress, cancellation, and retry through a caller-supplied transport; the preview does not send files |
-| `DataTable`                                                                       | Client-side sorting, filtering, selection, and pagination; no virtualization or expandable rows                        |
+| Components                                                                        | What they provide                                                                                                   |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `Mentions`, `Transfer`                                                            | Controlled `@` suggestions and a searchable two-list selector                                                       |
+| `Popconfirm`, `Trigger`, `ResizeBox`                                              | Confirmation and click popovers, plus horizontal pointer and keyboard resizing                                      |
+| `BackTop`, `Comment`, `PageHeader`, `Result`, `Statistic`, `Message`, `Watermark` | Scroll-to-top, content and status layouts, inline feedback, and a decorative watermark                              |
+| `Upload`                                                                          | File selection, progress, cancellation, and retry through a caller-supplied transport; the desk does not send files |
+| `DataTable`                                                                       | Client-side sorting, filtering, selection, and pagination; no virtualization or expandable rows                     |
 
 These use the app theme and have their own props; they are not drop-in replacements for Arco's APIs.
 
@@ -58,4 +58,4 @@ These use the app theme and have their own props; they are not drop-in replaceme
 | Script             | Purpose                                    |
 | ------------------ | ------------------------------------------ |
 | `bun run check`    | Format, lint, stylelint, types, unit tests |
-| `bun run test:e2e` | Playwright (component previews and i18n)   |
+| `bun run test:e2e` | Playwright (release desk and i18n)         |

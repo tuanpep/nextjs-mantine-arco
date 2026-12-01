@@ -3,11 +3,13 @@ import { expect, test } from "@playwright/test";
 import en from "../messages/en.json";
 import vi from "../messages/vi.json";
 
-test("navigates and filters components on mobile", async ({ page }) => {
+test("navigates release sections on mobile", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto("/");
-  const book = vi.ComponentBook;
-  await expect(page.getByRole("heading", { name: book.title })).toBeVisible();
+  const release = vi.Release;
+  await expect(
+    page.getByRole("heading", { name: release.title }),
+  ).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(
     page.getByRole("link", { name: vi.App.skipToContent }),
@@ -17,22 +19,22 @@ test("navigates and filters components on mobile", async ({ page }) => {
 
   const main = page.getByRole("main");
   await expect(
-    main.getByRole("link", { name: "DataTable", exact: true }),
+    main.getByRole("table", { name: release.changes }),
   ).toBeVisible();
-  await expect(main.getByRole("article")).toHaveCount(0);
-  const nav = page.getByRole("navigation", { name: book.menu });
-  await page.getByRole("button", { name: book.toggleMenu }).click();
+  const nav = page.getByRole("navigation", { name: release.menu });
+  await page.getByRole("button", { name: release.toggleMenu }).click();
   await expect(nav).toBeVisible();
-  await nav.getByRole("textbox", { name: book.search }).fill("data table");
+  await nav.getByRole("textbox", { name: release.search }).fill("rà");
   await expect(
-    nav.getByRole("link", { name: "Tabs", exact: true }),
+    nav.getByRole("link", { name: release.sections.changes, exact: true }),
   ).toHaveCount(0);
-  await nav.getByRole("link", { name: "DataTable", exact: true }).click();
-  await expect(page).toHaveURL(/\/components\/data-table$/);
+  await nav
+    .getByRole("link", { name: release.sections.review, exact: true })
+    .click();
+  await expect(page).toHaveURL(/#review$/);
   await expect(
-    main.getByRole("heading", { name: "DataTable", exact: true }),
+    main.getByRole("heading", { name: release.sections.review, exact: true }),
   ).toBeVisible();
-  await expect(main.getByRole("table")).toBeVisible();
   await expect(nav).toBeHidden();
   expect(
     await page.locator("body").evaluate((body) => body.scrollWidth),
@@ -47,25 +49,24 @@ test("switches to English", async ({ page }) => {
     .getByRole("option", { name: "English" })
     .click();
   await expect(
-    page.getByRole("heading", { name: en.ComponentBook.title }),
+    page.getByRole("heading", { name: en.Release.title }),
   ).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
-test("marks the current component in desktop navigation", async ({ page }) => {
-  await page.goto("/components/button");
-  const nav = page.getByRole("navigation", { name: vi.ComponentBook.menu });
+test("marks the current section in desktop navigation", async ({ page }) => {
+  await page.goto("/");
+  const release = vi.Release;
+  const nav = page.getByRole("navigation", { name: release.menu });
   await expect(
-    nav.getByRole("link", { name: "Button", exact: true }),
+    nav.getByRole("link", { name: release.sections.changes, exact: true }),
   ).toHaveAttribute("aria-current", "page");
-  await nav
-    .getByRole("textbox", { name: vi.ComponentBook.search })
-    .fill("multi-select");
+  await nav.getByRole("textbox", { name: release.search }).fill("rà");
   await expect(
-    nav.getByRole("link", { name: "MultiSelect", exact: true }),
+    nav.getByRole("link", { name: release.sections.review, exact: true }),
   ).toBeVisible();
   await expect(
-    nav.getByRole("link", { name: "Button", exact: true }),
+    nav.getByRole("link", { name: release.sections.changes, exact: true }),
   ).toHaveCount(0);
 });
 
@@ -74,6 +75,7 @@ test("old showcase routes no longer exist", async ({ request }) => {
     "/showcase",
     "/showcase/components",
     "/showcase/dashboard",
+    "/components/button",
     "/components/not-a-component",
   ]) {
     expect((await request.get(path)).status(), path).toBe(404);

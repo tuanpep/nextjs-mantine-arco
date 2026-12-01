@@ -2,12 +2,12 @@ import { expect, test } from "@playwright/test";
 
 import messages from "../messages/vi.json";
 
-const labels = messages.ComponentBook.extensions;
+const labels = messages.Release;
 
 test("uses mentions and moves selected people between lists", async ({
   page,
 }) => {
-  await page.goto("/components/mentions");
+  await page.goto("/");
   const mentions = page.getByRole("textbox", { name: labels.mentions });
   await mentions.fill("@alex");
   await expect(page.getByRole("option", { name: "Alex Chen" })).toBeVisible();
@@ -17,7 +17,6 @@ test("uses mentions and moves selected people between lists", async ({
     page.getByRole("listbox", { name: labels.mentions }),
   ).toBeHidden();
 
-  await page.goto("/components/transfer");
   const available = page.getByRole("group", {
     name: labels.available,
     exact: true,
@@ -37,30 +36,23 @@ test("confirms or cancels, returns focus, and supports keyboard resizing", async
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/components/popconfirm");
-  const confirmation = page.getByRole("main").getByRole("article", {
-    name: "Popconfirm",
-    exact: true,
-  });
-  const trigger = page.getByRole("button", { name: labels.action });
+  await page.goto("/");
+  const confirmation = page.getByRole("region", { name: labels.approval });
+  const trigger = page.getByRole("button", { name: labels.withdraw });
   await trigger.click();
   await page.getByRole("button", { name: labels.cancel, exact: true }).click();
   await expect(trigger).toBeFocused();
-  await expect(confirmation.getByText(labels.confirmed)).toHaveCount(0);
+  await expect(confirmation.getByText(labels.withdrawn)).toHaveCount(0);
   await trigger.press("Enter");
   await page.getByRole("button", { name: labels.confirm, exact: true }).click();
-  await expect(confirmation.getByRole("status")).toHaveText(labels.confirmed);
+  await expect(confirmation.getByRole("status")).toHaveText(labels.withdrawn);
 
-  await page.goto("/components/trigger");
-  const details = page.getByRole("button", { name: labels.details });
+  const details = page.getByRole("button", { name: labels.risks });
   await details.click();
-  await expect(
-    page.getByRole("dialog", { name: labels.details }),
-  ).toBeVisible();
+  await expect(page.getByRole("dialog", { name: labels.risks })).toBeVisible();
   await details.press("Escape");
-  await expect(page.getByRole("dialog", { name: labels.details })).toBeHidden();
+  await expect(page.getByRole("dialog", { name: labels.risks })).toBeHidden();
 
-  await page.goto("/components/resize-box");
   const handle = page.getByRole("separator", { name: labels.resize });
   await handle.press("ArrowRight");
   await expect(handle).toHaveAttribute("aria-valuenow", "220");
@@ -69,25 +61,24 @@ test("confirms or cancels, returns focus, and supports keyboard resizing", async
 test("filters and sorts the data table and shows local-file progress", async ({
   page,
 }) => {
-  await page.goto("/components/data-table");
-  const preview = page
-    .getByRole("main")
-    .getByRole("article", { name: "DataTable", exact: true });
-  const table = page.getByRole("table", { name: labels.directory });
-  await table.getByRole("button", { name: labels.name }).click();
+  await page.goto("/");
+  const table = page.getByRole("table", { name: labels.changes });
+  await table.getByRole("button", { name: labels.change }).click();
   await expect(
-    table.getByRole("columnheader", { name: labels.name }),
+    table.getByRole("columnheader", { name: labels.change }),
   ).toHaveAttribute("aria-sort", "ascending");
-  await preview
-    .getByRole("textbox", { name: labels.searchPeople })
+  await page
+    .getByRole("textbox", { name: labels.searchChanges })
     .fill("Samira");
   await expect(table.getByRole("row")).toHaveCount(2);
   await table.getByRole("checkbox", { name: labels.selectPage }).check();
   await expect(
-    table.getByRole("checkbox", { name: "Chọn Samira Khan", exact: true }),
+    table.getByRole("checkbox", {
+      name: labels.selectChange.replace("{name}", labels.items.tax),
+      exact: true,
+    }),
   ).toBeChecked();
 
-  await page.goto("/components/upload");
   await page
     .locator('input[type="file"]')
     .and(page.getByLabel(labels.upload, { exact: true }))
