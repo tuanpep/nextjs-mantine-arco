@@ -3,8 +3,8 @@
 Foundation: **Next.js 16**, **Mantine**, **TanStack Query**, **next-intl** (Vietnamese default, English). **App / modules** layout and placement: `.cursor/skills/app-modules/SKILL.md` (Cursor skill `@app-modules`).
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 Open the [Component Book](http://localhost:4202) to browse the index or search the sidebar. Each component has its own page with a live preview, for example [`/components/data-table`](http://localhost:4202/components/data-table).
@@ -57,5 +57,5 @@ These use the app theme and have their own props; they are not drop-in replaceme
 
 | Script             | Purpose                                    |
 | ------------------ | ------------------------------------------ |
-| `npm run check`    | Format, lint, stylelint, types, unit tests |
-| `npm run test:e2e` | Playwright (component previews and i18n)   |
+| `bun run check`    | Format, lint, stylelint, types, unit tests |
+| `bun run test:e2e` | Playwright (component previews and i18n)   |

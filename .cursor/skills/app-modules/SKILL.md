@@ -79,7 +79,7 @@ Read [baseline](references/baseline.md) and [placement](references/placement.md)
 
 ## Commands
 
-`npm run dev` (4202) · `npm run check` · `npm run test:e2e`
+`bun run dev` (4202) · `bun run check` · `bun run test:e2e`
 
 ## Stack
 

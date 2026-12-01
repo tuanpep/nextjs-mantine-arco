@@ -22,7 +22,7 @@ Do not copy placement rules into other refs — link instead.
 
 1. Platform milestone and code in **one PR**; baseline stage flip in that PR.
 2. Implement `modules/portal/` or `modules/account/` → flesh out the stub contracts in [portal](portal.md) / [account](account.md) with actual file names and function names (replace *TBD* markers).
-3. Run `npm run check`; e2e when [review](review.md) says so.
+3. Run `bun run check`; e2e when [review](review.md) says so.
 
 ## Baseline honesty check (manual)
 

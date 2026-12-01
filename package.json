@@ -2,6 +2,7 @@
   "name": "nextjs-mantine-arco",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "dev": "next dev -p 4202",
     "build": "next build",
@@ -16,7 +17,7 @@
     "test:run": "vitest run",
     "test:e2e": "playwright test",
     "analyze": "cross-env ANALYZE=true next build",
-    "check": "npm run format:check && npm run lint && npm run stylelint && npm run typecheck && npm run test:run"
+    "check": "bun run format:check && bun run lint && bun run stylelint && bun run typecheck && bun run test:run"
   },
   "dependencies": {
     "@mantine/core": "^9.7.4",
@@ -59,5 +60,10 @@
     "vite": "^7.3.7",
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^4.1.12"
-  }
+  },
+  "trustedDependencies": [
+    "@parcel/watcher",
+    "@swc/core",
+    "unrs-resolver"
+  ]
 }

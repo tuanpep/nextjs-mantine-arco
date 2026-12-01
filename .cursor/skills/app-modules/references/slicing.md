@@ -20,7 +20,7 @@ Merge when same record was split by mistake. Cross-imports → portal first, not
 - [ ] imports matrix
 - [ ] en + vi messages
 - [ ] portal register if portal/ exists ([portal](portal.md))
-- [ ] npm run check
+- [ ] bun run check
 ```
 
 Monorepo: [ecosystem](ecosystem.md) before `packages/`.

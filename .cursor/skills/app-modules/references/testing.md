@@ -19,4 +19,4 @@ Vitest: `vitest.config.ts`, `vitest.setup.ts` — `e2e/` excluded. Playwright: p
 
 Behavior over implementation; `getByRole` when possible. Mock at `apiFetch` when `modules/account/` exists. Cross-feature imports in tests: **fixtures only** — not production components from another record module.
 
-`npm run check` runs format, eslint, stylelint, typecheck, and `vitest run`.
+`bun run check` runs format, eslint, stylelint, typecheck, and `vitest run`.

@@ -38,4 +38,4 @@ import { bugFixtures } from "../lib/fixtures";
 import { BugList } from "./bug-list";
 ```
 
-After adding routes or `Bugs` copy: `npm run check` and `npm run test:e2e` if chrome or locale changed ([review](review.md)).
+After adding routes or `Bugs` copy: `bun run check` and `bun run test:e2e` if chrome or locale changed ([review](review.md)).

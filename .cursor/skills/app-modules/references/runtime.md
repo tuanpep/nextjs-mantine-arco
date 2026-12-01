@@ -20,6 +20,6 @@ Root `proxy.ts` exports `proxy` if needed. Not locale prefix, not record auth. N
 - Slow IO in async Suspense child; parallel fetches when possible.
 - `next/link` in-app; single top loader in `providers.tsx`.
 - Fat client props and extra layout client boundaries — avoid.
-- Ship: `npm run build`; optional `ANALYZE=true npm run build`.
+- Ship: `bun run build`; optional `ANALYZE=true bun run build`.
 
 Fetching rules: [data](data.md).

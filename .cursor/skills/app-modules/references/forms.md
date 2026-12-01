@@ -4,7 +4,7 @@
 
 ## Dependency
 
-Add **`mantine-form-zod-resolver`** when the first validated feature form ships (`npm run check` after install). Do not import `zod4Resolver` until that package is in `package.json`.
+Add **`mantine-form-zod-resolver`** when the first validated feature form ships (`bun run check` after install). Do not import `zod4Resolver` until that package is in `package.json`.
 
 ```tsx
 import { useForm } from "@mantine/form";

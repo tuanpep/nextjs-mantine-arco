@@ -36,4 +36,4 @@ Normative rules: [placement](placement.md) even if folder missing.
 
 ## Maintain
 
-Same PR as new `portal/` or `(workspace)/`: update **Active stage** above. Bump Next: bundled upgrade doc + `npm run check` + e2e. New dependency: must not violate [SKILL.md](../SKILL.md) bans. Which ref to edit: [maintain](maintain.md). Portal/auth contracts: [portal](portal.md), [account](account.md).
+Same PR as new `portal/` or `(workspace)/`: update **Active stage** above. Bump Next: bundled upgrade doc + `bun run check` + e2e. New dependency: must not violate [SKILL.md](../SKILL.md) bans. Which ref to edit: [maintain](maintain.md). Portal/auth contracts: [portal](portal.md), [account](account.md).

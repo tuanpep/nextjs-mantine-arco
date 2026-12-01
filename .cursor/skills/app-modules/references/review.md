@@ -4,7 +4,7 @@ Authority: [placement](placement.md).
 
 ```text
 Any change:
-  [ ] npm run check
+  [ ] bun run check
   [ ] placement tree + import matrix + depth budget ([architecture](architecture.md))
   [ ] no forbidden roots
   [ ] en + vi for new copy
