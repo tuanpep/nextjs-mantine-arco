@@ -4,13 +4,13 @@
 
 Each entry point auth/checks independently.
 
-| Entry | Does | Does not |
-| ----- | ---- | -------- |
-| Layout | Chrome | Authorize records |
-| Page | `params`, `notFound()`, pass ids | Own lists/forms/store |
-| `lib/` | Pure `createX` | React, fetch |
-| `actions.ts` / `route.ts` | One write door | Trust page auth; duplicate same write |
-| Client screen | `usePortal()` when present ([portal](portal.md)) | Secrets, `server-only` |
+| Entry                     | Does                                             | Does not                              |
+| ------------------------- | ------------------------------------------------ | ------------------------------------- |
+| Layout                    | Chrome                                           | Authorize records                     |
+| Page                      | `params`, `notFound()`, pass ids                 | Own lists/forms/store                 |
+| `lib/`                    | Pure `createX`                                   | React, fetch                          |
+| `actions.ts` / `route.ts` | One write door                                   | Trust page auth; duplicate same write |
+| Client screen             | `usePortal()` when present ([portal](portal.md)) | Secrets, `server-only`                |
 
 RSC: pages/layouts server; `"use client"` on module screens only.
 

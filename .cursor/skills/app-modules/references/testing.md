@@ -4,12 +4,12 @@
 
 ## Where tests live
 
-| Kind | Location |
-| ---- | -------- |
-| Screen / component | Colocated `*.test.tsx` next to the source under `modules/` |
-| `lib/` modules (no component) | Root `__tests__/*.test.ts` (e.g. parsers, schemas) |
-| E2E | `e2e/*.spec.ts` |
-| RTL + Mantine + Query wrapper | `@/test-utils/render` |
+| Kind                          | Location                                                   |
+| ----------------------------- | ---------------------------------------------------------- |
+| Screen / component            | Colocated `*.test.tsx` next to the source under `modules/` |
+| `lib/` modules (no component) | Root `__tests__/*.test.ts` (e.g. parsers, schemas)         |
+| E2E                           | `e2e/*.spec.ts`                                            |
+| RTL + Mantine + Query wrapper | `@/test-utils/render`                                      |
 
 Add `NextIntlClientProvider` in the test when the component calls `useTranslations`.
 

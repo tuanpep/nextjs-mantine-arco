@@ -20,9 +20,9 @@
     "check": "bun run format:check && bun run lint && bun run stylelint && bun run typecheck && bun run test:run"
   },
   "dependencies": {
-    "@mantine/core": "^9.7.4",
-    "@mantine/form": "^9.7.4",
-    "@mantine/hooks": "^9.7.4",
+    "@mantine/core": "^9.8.3",
+    "@mantine/form": "^9.8.3",
+    "@mantine/hooks": "^9.8.3",
     "@t3-oss/env-nextjs": "^0.13.11",
     "@tabler/icons-react": "^3.49.0",
     "@tanstack/react-query": "^5.105.0",

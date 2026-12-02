@@ -1,6 +1,6 @@
 # Account (auth + HTTP)
 
-**Status:** not on disk — `keycloak-js` is in `package.json`; wire-up lives in `modules/account/` when workspace starts. Replace *TBD* in the same PR as implementation.
+**Status:** not on disk — `keycloak-js` is in `package.json`; wire-up lives in `modules/account/` when workspace starts. Replace _TBD_ in the same PR as implementation.
 
 [placement](placement.md) · [boundaries](boundaries.md) · env: `app/env.ts`
 
@@ -17,19 +17,19 @@ modules/account/
   components/           # optional client OIDC/login UI ("use client")
 ```
 
-| Consumer | Uses |
-| -------- | ---- |
-| `actions.ts`, `route.ts` | `getSession()` then `apiFetch` |
-| TanStack `queryFn` | `apiFetch` URL or thin route — never raw user URLs |
-| Client login redirect | `keycloak-js` only inside `modules/account/components/` |
+| Consumer                 | Uses                                                    |
+| ------------------------ | ------------------------------------------------------- |
+| `actions.ts`, `route.ts` | `getSession()` then `apiFetch`                          |
+| TanStack `queryFn`       | `apiFetch` URL or thin route — never raw user URLs      |
+| Client login redirect    | `keycloak-js` only inside `modules/account/components/` |
 
-## Env (*TBD* names when Keycloak is configured)
+## Env (_TBD_ names when Keycloak is configured)
 
 Add server (and only safe client) vars via **`app/env.ts`** + Zod — never ad hoc `process.env`. No `NEXT_PUBLIC_` for secrets. Document in `.env.example` in the same PR.
 
 Typical server keys (adjust to your IdP): issuer, client id, client secret, internal API base URL.
 
-## `apiFetch` contract (*TBD* signature in code PR)
+## `apiFetch` contract (_TBD_ signature in code PR)
 
 - Runs on server (imported from actions/routes) or from client only if wrapped as a Route Handler — prefer server action + revalidate for mutations.
 - Attaches credentials from `getSession()`; maps 401/403 to explicit return types or `notFound()` at page level — no silent anonymous fallback in production.

@@ -4,22 +4,22 @@
 
 One primary source per screen — do not duplicate record arrays.
 
-| Need | Use |
-| ---- | --- |
-| Server params/session | Async child under Suspense in page |
-| In-memory records | `usePortal()` ([portal](portal.md), [baseline](baseline.md)) |
-| List filters in URL | nuqs in `lib/search-params.ts` |
-| API after hydration | TanStack Query; `queryFn` → `apiFetch` or route URL |
-| Persisted mutation | [Write door](#write-door) below |
+| Need                  | Use                                                          |
+| --------------------- | ------------------------------------------------------------ |
+| Server params/session | Async child under Suspense in page                           |
+| In-memory records     | `usePortal()` ([portal](portal.md), [baseline](baseline.md)) |
+| List filters in URL   | nuqs in `lib/search-params.ts`                               |
+| API after hydration   | TanStack Query; `queryFn` → `apiFetch` or route URL          |
+| Persisted mutation    | [Write door](#write-door) below                              |
 
 ## Write door
 
 One primary path per mutation — do not duplicate the same persist in both.
 
-| Use | When |
-| --- | ---- |
+| Use                            | When                                                                |
+| ------------------------------ | ------------------------------------------------------------------- |
 | `modules/<feature>/actions.ts` | Form submit, revalidate, app mutations, Server Actions from screens |
-| `app/api/**/route.ts` | Webhooks, downloads, non-React clients, explicit REST surface |
+| `app/api/**/route.ts`          | Webhooks, downloads, non-React clients, explicit REST surface       |
 
 Same rule in both: Zod parse, auth, then I/O. Pick one file per operation.
 
@@ -29,13 +29,13 @@ Same rule in both: Zod parse, auth, then I/O. Pick one file per operation.
 
 ## State stores (allowed)
 
-| Store | For |
-| ----- | --- |
-| Portal | Record collections (when exists) |
-| nuqs | Sharable filters |
-| `useState` | Form draft, ephemeral UI |
-| Query | Server-backed reads |
-| Cookie `DX_LOCALE` | Locale only |
+| Store              | For                              |
+| ------------------ | -------------------------------- |
+| Portal             | Record collections (when exists) |
+| nuqs               | Sharable filters                 |
+| `useState`         | Form draft, ephemeral UI         |
+| Query              | Server-backed reads              |
+| Cookie `DX_LOCALE` | Locale only                      |
 
 No Redux/Zustand/second QueryClient.
 
