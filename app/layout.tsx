@@ -16,7 +16,11 @@ export const metadata: Metadata = {
   description: "Next.js starter with Mantine theming and next-intl.",
 };
 
-export default async function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
   const locale = await getLocale();
   const messages = await getMessages();
 

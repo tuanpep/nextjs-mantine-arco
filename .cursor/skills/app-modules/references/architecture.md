@@ -4,10 +4,10 @@ Normative rules: [placement](placement.md). This ref explains **why** and gives 
 
 ## Two axes
 
-| Axis | Healthy |
-| ---- | ------- |
+| Axis                              | Healthy                                                               |
+| --------------------------------- | --------------------------------------------------------------------- |
 | **Folder depth** under `modules/` | ~3–4 path segments to a file (`modules/bugs/components/bug-list.tsx`) |
-| **Coupling depth** | Page → one screen → `lib` / `actions`; no record ↔ record imports |
+| **Coupling depth**                | Page → one screen → `lib` / `actions`; no record ↔ record imports     |
 
 `app/` may be deeper because URLs mirror folders — keep `page.tsx` thin ([layout](layout.md)).
 
@@ -42,18 +42,18 @@ Sideways record imports and shared importing features are the usual scalability 
 
 ## Anti-pattern index
 
-| Smell | Fix | Ref |
-| ----- | --- | --- |
-| Junk drawer `shared` / `utils` / root `components` | Domain in `modules/`; generic in `lib/` | [placement](placement.md) |
-| Layer-first repo (`hooks/`, `services/` at root) | Feature `lib/` or colocate | [placement](placement.md) |
-| Micro-module (one modal = one feature) | Colocate or meet [slicing](slicing.md) gates | [slicing](slicing.md) |
-| Feature imports feature | Portal hub or `lib/` types | [portal](portal.md), [data](data.md) |
-| God screen (fetch + store + form + nav + analytics) | Split by **reason to change**, not JSX size | [layout](layout.md), [ui](ui.md) |
-| Boolean prop explosion on shared UI | Feature-owned UI or plain props in `modules/ui` | [ui](ui.md) |
-| Barrel `index.ts` under `modules/` | Direct imports; RSC-safe graphs | [placement](placement.md) |
-| Server Action as `queryFn` | `apiFetch` / route URL | [data](data.md) |
-| Second global client store | portal + nuqs + Query + local state only | [data](data.md) |
-| Premature `packages/` | Single app until [ecosystem](ecosystem.md) trigger | [ecosystem](ecosystem.md) |
+| Smell                                               | Fix                                                | Ref                                  |
+| --------------------------------------------------- | -------------------------------------------------- | ------------------------------------ |
+| Junk drawer `shared` / `utils` / root `components`  | Domain in `modules/`; generic in `lib/`            | [placement](placement.md)            |
+| Layer-first repo (`hooks/`, `services/` at root)    | Feature `lib/` or colocate                         | [placement](placement.md)            |
+| Micro-module (one modal = one feature)              | Colocate or meet [slicing](slicing.md) gates       | [slicing](slicing.md)                |
+| Feature imports feature                             | Portal hub or `lib/` types                         | [portal](portal.md), [data](data.md) |
+| God screen (fetch + store + form + nav + analytics) | Split by **reason to change**, not JSX size        | [layout](layout.md), [ui](ui.md)     |
+| Boolean prop explosion on shared UI                 | Feature-owned UI or plain props in `modules/ui`    | [ui](ui.md)                          |
+| Barrel `index.ts` under `modules/`                  | Direct imports; RSC-safe graphs                    | [placement](placement.md)            |
+| Server Action as `queryFn`                          | `apiFetch` / route URL                             | [data](data.md)                      |
+| Second global client store                          | portal + nuqs + Query + local state only           | [data](data.md)                      |
+| Premature `packages/`                               | Single app until [ecosystem](ecosystem.md) trigger | [ecosystem](ecosystem.md)            |
 
 ## Cohesion rules
 

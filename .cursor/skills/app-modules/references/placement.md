@@ -46,17 +46,17 @@ Record modules (when present): `bug-reports`, `help`, `feature-requests`, `feedb
 
 ## Reject (fix immediately)
 
-| Pattern | Fix |
-| ------- | --- |
-| Domain logic in `page.tsx` | Screen in `modules/` |
-| Layout as sole auth gate | Page + action + route each check |
-| Feature imports feature | Portal or type in `lib/` |
-| Same write in action and route | One door ([data](data.md#write-door)) |
-| Feature type in `modules/ui` props | UI in feature |
-| One-widget “module” | Colocate in parent |
-| `modules/*/lib/*/*/` nested dirs | Flat files in `lib/` ([architecture](architecture.md#depth-budget)) |
-| `modules/*/hooks/` or `services/` trees | `lib/*.ts` or colocate ([layout](layout.md#when-a-feature-grows)) |
-| Fat logic in `app/**/page.tsx` | Thin page + `modules/` screen |
-| Shared UI with domain enums/types in props | Move UI into record feature |
+| Pattern                                    | Fix                                                                 |
+| ------------------------------------------ | ------------------------------------------------------------------- |
+| Domain logic in `page.tsx`                 | Screen in `modules/`                                                |
+| Layout as sole auth gate                   | Page + action + route each check                                    |
+| Feature imports feature                    | Portal or type in `lib/`                                            |
+| Same write in action and route             | One door ([data](data.md#write-door))                               |
+| Feature type in `modules/ui` props         | UI in feature                                                       |
+| One-widget “module”                        | Colocate in parent                                                  |
+| `modules/*/lib/*/*/` nested dirs           | Flat files in `lib/` ([architecture](architecture.md#depth-budget)) |
+| `modules/*/hooks/` or `services/` trees    | `lib/*.ts` or colocate ([layout](layout.md#when-a-feature-grows))   |
+| Fat logic in `app/**/page.tsx`             | Thin page + `modules/` screen                                       |
+| Shared UI with domain enums/types in props | Move UI into record feature                                         |
 
 Tests may import other features' **fixtures** only ([testing](testing.md)).

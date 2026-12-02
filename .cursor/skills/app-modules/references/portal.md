@@ -1,6 +1,6 @@
 # Portal (record session)
 
-**Status:** not on disk — normative contract until `modules/portal/` lands. Replace *TBD* in the same PR as implementation.
+**Status:** not on disk — normative contract until `modules/portal/` lands. Replace _TBD_ in the same PR as implementation.
 
 [placement](placement.md) · [data](data.md) · [slicing](slicing.md)
 
@@ -10,15 +10,15 @@ In-memory **record collections** for the signed-in session (demo or optimistic U
 
 ## Ownership
 
-| Piece | Owner |
-| ----- | ----- |
-| Provider, context, hooks | `modules/portal/` only |
-| Record shape, `createX`, fixtures | `modules/<record>/lib/` |
-| Persist to API | `modules/<record>/actions.ts` ([data](data.md#write-door)) |
+| Piece                             | Owner                                                      |
+| --------------------------------- | ---------------------------------------------------------- |
+| Provider, context, hooks          | `modules/portal/` only                                     |
+| Record shape, `createX`, fixtures | `modules/<record>/lib/`                                    |
+| Persist to API                    | `modules/<record>/actions.ts` ([data](data.md#write-door)) |
 
 Portal imports **record `lib/` only** — never another feature’s `components/`.
 
-## Intended surface (*TBD* → name in code PR)
+## Intended surface (_TBD_ → name in code PR)
 
 ```text
 modules/portal/
@@ -45,4 +45,4 @@ modules/portal/
 - Do not pass full record arrays as server props; pass ids and labels.
 - Vitest: seed via fixtures + test-only portal wrapper if needed — no duplicate store in tests.
 
-When `modules/portal/` exists: update this file’s *TBD* block with real export names and remove **Status: not on disk**.
+When `modules/portal/` exists: update this file’s _TBD_ block with real export names and remove **Status: not on disk**.
